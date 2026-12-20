@@ -157,7 +157,7 @@ class PreparedInstruction
     :andi   => major_op(0x0c,:rt,:rs,:uimm),
     :ori    => major_op(0x0d,:rt,:rs,:uimm),
     :xori   => major_op(0x0e,:rt,:rs,:uimm),
-    :lui    => major_op(0x0f,:rt,:simm),
+    :lui    => major_op(0x0f,:rt,:uimm),
     :beql   => major_op(0x14,:rs,:rt,:offset),
     :bnel   => major_op(0x15,:rs,:rt,:offset),
     :blezl  => major_op(0x16,:rs,:offset),
