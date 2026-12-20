@@ -7,9 +7,10 @@ class DisassemblerTest < Test::Unit::TestCase #:nodoc:
     @_ = Assembler.new
   end
 
-  def test_j
+  def test_jump_uses_virtual_address
     @_.j 0x7000
-    puts Disassembler.disassemble(@_.instructions.last, :vaddr => 0xffffffff80000180)
+    text = Disassembler.disassemble(@_.instructions.last, :vaddr => 0xffffffff80000180)
+    assert_equal '0xffffffff80000180: 08001c00 j 0xffffffff80007000', text
   end
 
   def test_add3
@@ -583,6 +584,12 @@ class DisassemblerTest < Test::Unit::TestCase #:nodoc:
     decoded = Disassembler.decode(0x0f<<26 | rt<<16 | imm)
     assert_equal :lui, decoded.mnemonic
     assert_equal [[:rt,rt],[:uimm,20]], decoded.operands
+  end
+
+  def test_lui_with_high_bit_set
+    assert_equal 0x3c0affff, @_.lui(10, 0xffff)
+    decoded = Disassembler.decode(0x3c0affff)
+    assert_equal [[:rt, 10], [:uimm, 0xffff]], decoded.operands
   end
 
   def test_lw
